@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumio Lab: uncertainty propagation for lab reports</title>
+<meta name="description" content="Type a lab formula, give each quantity its random and systematic error, and get the result rounded the way a lab report needs it, with the contribution of every quantity shown.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231d1b18'/%3E%3Crect x='3' y='9' width='2' height='4' fill='%23b3402f'/%3E%3Crect x='7' y='6' width='2' height='7' fill='%23a9761c'/%3E%3Crect x='11' y='3' width='2' height='10' fill='%232f6b4f'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#1d1b18"/><rect x="3" y="9" width="2" height="4" fill="#b3402f"/><rect x="7" y="6" width="2" height="7" fill="#a9761c"/><rect x="11" y="3" width="2" height="10" fill="#2f6b4f"/></svg>
+    <b>Lumio Lab</b>
+  </div>
+  <p class="tag">Uncertainty propagation that writes the number the way your report needs it.</p>
+</header>
+
+<main>
+  <section class="card formula-card">
+    <label class="field">
+      <span>Formula</span>
+      <input id="formula" type="text" spellcheck="false" autocomplete="off" value="m / V" aria-describedby="hint">
+    </label>
+    <p id="hint" class="hint">Use the letters in your data table. Functions: sin, cos, tan, sqrt, ln, log, exp, abs. Constants: pi, e.</p>
+    <div class="presets">
+      <button type="button" data-preset="density">Density</button>
+      <button type="button" data-preset="pendulum">Pendulum g</button>
+      <button type="button" data-preset="ohm">Resistance</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Your quantities</h2>
+    <div class="table-wrap">
+      <table id="quantities">
+        <thead>
+          <tr><th scope="col">Name</th><th scope="col">Value</th><th scope="col">Random ±</th><th scope="col">Systematic ±</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="hint">Random errors combine in quadrature. Systematic errors are treated as shared, so they add straight up, which is the safe case for a lab.</p>
+    <label class="field inline">
+      <span>Unit</span>
+      <input id="unit" type="text" spellcheck="false" autocomplete="off" value="g/cm³">
+    </label>
+  </section>
+
+  <section class="card result-card" aria-live="polite">
+    <h2>Result</h2>
+    <p id="big" class="big"></p>
+    <p id="sentence" class="sentence"></p>
+    <button type="button" id="copy" class="ghost">Copy the report line</button>
+    <p id="split" class="split"></p>
+    <h3 id="termsTitle">Where the uncertainty comes from</h3>
+    <ul id="terms" class="terms"></ul>
+    <p id="error" class="error" hidden></p>
+  </section>
+</main>
+
+<footer>
+  <p>Everything runs in this page. No account, no network calls, no data leaves your browser.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

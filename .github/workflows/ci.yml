@@ -1,0 +1,28 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Unit tests
+        run: node --test tests/*.test.js
+      - name: Every file the page loads exists
+        run: |
+          node -e "
+          const fs=require('fs');
+          const html=fs.readFileSync('index.html','utf8');
+          const refs=[...html.matchAll(/(?:href|src)=\"([^\"#]+)\"/g)].map(m=>m[1]).filter(u=>!u.startsWith('data:')&&!u.startsWith('http'));
+          const missing=refs.filter(f=>!fs.existsSync(f));
+          if(missing.length){console.error('missing:',missing);process.exit(1)}
+          console.log('all',refs.length,'local references exist');
+          "

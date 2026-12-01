@@ -1,0 +1,87 @@
+:root{
+  --paper:#f7f4ee; --panel:#fffdf8; --ink:#1d1b18; --muted:#6b6459; --line:#ddd5c6;
+  --oxide:#b3402f; --leaf:#2f6b4f; --gold:#a9761c;
+  color-scheme:light; accent-color:var(--oxide);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding:0 0 40px;
+}
+.bar{
+  display:flex; align-items:baseline; gap:16px; flex-wrap:wrap;
+  padding:18px 24px; background:var(--ink); color:var(--paper);
+}
+.brand{display:flex; align-items:center; gap:9px; font-size:17px; letter-spacing:.01em}
+.bar .tag{margin:0; color:#cdc6b8; font-size:13px}
+main{
+  max-width:1080px; margin:22px auto 0; padding:0 20px;
+  display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:18px;
+}
+.card{
+  background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 20px;
+}
+.formula-card{grid-column:1 / -1}
+h2{margin:0 0 12px; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:700}
+h3{margin:18px 0 10px; font-size:12px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); font-weight:700}
+.field{display:block}
+.field > span{display:block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; font-weight:700}
+.field.inline{max-width:220px; margin-top:14px}
+input[type=text],input[type=number]{
+  width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:8px;
+  background:#fff; color:var(--ink); font:inherit;
+}
+#formula{font:600 19px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--oxide); outline-offset:2px}
+.hint{margin:8px 0 0; font-size:13px; color:var(--muted)}
+.presets{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap}
+button{
+  font:inherit; cursor:pointer; border-radius:8px; padding:8px 14px;
+  background:#f2ece0; color:var(--ink); border:1px solid var(--line);
+}
+button:hover{background:#e8e0d0}
+button.ghost{background:transparent; border-color:var(--ink); font-weight:600}
+button.ghost:hover{background:#f2ece0}
+.table-wrap{overflow-x:auto}
+table{width:100%; border-collapse:collapse}
+th,td{text-align:left; padding:8px 6px; border-bottom:1px solid var(--line)}
+th{font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:700}
+td:first-child{font:700 15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; width:64px}
+td input{padding:7px 9px}
+tbody tr:last-child td{border-bottom:0}
+.big.muted{color:var(--muted)}
+.big{
+  margin:2px 0 6px; font:700 34px/1.15 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:var(--leaf); letter-spacing:-.01em;
+}
+.sentence{
+  margin:0 0 12px; font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  background:#f2ece0; border:1px solid var(--line); border-left:4px solid var(--oxide);
+  border-radius:8px; padding:10px 12px;
+}
+.split{margin:12px 0 0; font-size:13px; color:var(--muted)}
+.terms{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+.terms li{display:grid; grid-template-columns:52px 1fr 74px; align-items:center; gap:10px}
+.terms .name{font:700 14px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.terms .track{background:var(--line); border-radius:5px; height:10px}
+.terms .fill{display:block; height:10px; border-radius:5px; background:var(--oxide)}
+.terms .share{text-align:right; font-variant-numeric:tabular-nums; font-size:13px; color:var(--muted)}
+.terms .note{grid-column:2 / -1; font-size:12px; color:var(--muted); margin-top:-4px}
+.error{
+  margin:14px 0 0; padding:10px 12px; border-radius:8px;
+  background:#f7e6e1; border:1px solid var(--oxide); color:#7d2a1c; font-size:14px;
+}
+footer{max-width:1080px; margin:20px auto 0; padding:0 20px; color:var(--muted); font-size:13px}
+footer p{margin:0}
+@media(max-width:760px){
+  main{grid-template-columns:1fr; padding:0 14px}
+  .big{font-size:26px}
+  .terms li{grid-template-columns:44px 1fr 58px}
+  th,td{padding:6px 4px}
+  th{font-size:10px; letter-spacing:.03em}
+  td:first-child{width:38px; font-size:14px}
+  td input{padding:6px 6px; font-size:14px}
+  .card{padding:16px 14px}
+}
