@@ -1,4 +1,4 @@
-// Page wiring for Lumio Wiggleroom. All the maths lives in src/, this file only
+// Page wiring for Wiggleroom. All the maths lives in src/, this file only
 // reads the inputs, calls propagate(), and paints the result.
 
 import { parse, variablesOf } from './src/expr.js';
@@ -192,7 +192,7 @@ copyButton.addEventListener('click', async () => {
 applyPreset('density');
 
 // Test hook: a headless run can read what the page computed.
-window.__lumioLab = {
+window.__wiggleroom = {
   render,
   applyPreset,
   read: () => ({ big: big.textContent, sentence: sentence.textContent, split: split.textContent, error: errorBox.hidden ? null : errorBox.textContent }),
