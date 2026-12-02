@@ -1,6 +1,6 @@
 {
-  "name": "lumio-labunc",
-  "version": "1.0.0",
+  "name": "wiggleroom",
+  "version": "1.0.1",
   "type": "module",
   "description": "Uncertainty propagation for lab reports: type a formula, give each quantity its random and systematic error, get the result rounded and explained.",
   "scripts": {

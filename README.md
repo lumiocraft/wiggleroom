@@ -1,10 +1,10 @@
-# Lumio Lab
+# Lumio Wiggleroom
 
 Uncertainty propagation for lab reports, in one page. Type the formula from your data table, give each quantity its random and systematic error, and get the result rounded the way a lab report expects it, plus a breakdown of which quantity is driving the error. No install, no account, no network calls.
 
-**Play:** https://lumiocraft.github.io/lumio-labunc/
+**Play:** https://lumiocraft.github.io/wiggleroom/
 
-![Lumio Lab with the density example](docs/result.png)
+![Lumio Wiggleroom with the density example](docs/result.png)
 
 | Where the uncertainty comes from | When a value is missing |
 |---|---|
@@ -12,7 +12,7 @@ Uncertainty propagation for lab reports, in one page. Type the formula from your
 
 The screenshots are real captures of this build in headless Chrome, taken with a small script that loads each example and reads back what the page computed. The phone shot is the same page at 390 px wide.
 
-![Lumio Lab on a phone](docs/mobile.png)
+![Lumio Wiggleroom on a phone](docs/mobile.png)
 
 ## What it does
 
@@ -38,8 +38,8 @@ The screenshots are real captures of this build in headless Chrome, taken with a
 ## Run locally
 
 ```bash
-git clone https://github.com/lumiocraft/lumio-labunc
-cd lumio-labunc
+git clone https://github.com/lumiocraft/wiggleroom
+cd wiggleroom
 python3 -m http.server 8000
 # open http://localhost:8000
 ```

@@ -1,4 +1,4 @@
-// Page wiring for Lumio Lab. All the maths lives in src/, this file only
+// Page wiring for Lumio Wiggleroom. All the maths lives in src/, this file only
 // reads the inputs, calls propagate(), and paints the result.
 
 import { parse, variablesOf } from './src/expr.js';
