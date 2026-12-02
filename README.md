@@ -59,3 +59,7 @@ The palette is picked by what each colour has to say, not by a house style: pape
 ## Licence
 
 MIT.
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
