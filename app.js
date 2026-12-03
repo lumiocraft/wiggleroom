@@ -87,6 +87,7 @@ function paintError(message) {
   big.classList.add('muted');
   termsTitle.hidden = true;
   sentence.textContent = message ? 'Nothing to show yet.' : '';
+  syncCopyState();
   split.textContent = '';
   termList.textContent = '';
   if (message) {
@@ -113,6 +114,7 @@ function render() {
   const shown = formatMeasurement(result.value, result.total);
   big.textContent = `${shown.text}${unit ? ` ${unit}` : ''}`;
   sentence.textContent = reportLine(result, unit);
+  syncCopyState();
 
   const parts = [`Random part ±${result.stat.toPrecision(2)}`];
   parts.push(result.syst > 0 ? `systematic part ±${result.syst.toPrecision(2)}` : 'no systematic error');
@@ -176,6 +178,10 @@ unitInput.addEventListener('input', render);
 for (const button of document.querySelectorAll('[data-preset]')) {
   button.addEventListener('click', () => applyPreset(button.dataset.preset));
 }
+function syncCopyState() {
+  copyButton.disabled = !sentence.textContent.trim();
+}
+
 copyButton.addEventListener('click', async () => {
   const text = sentence.textContent;
   if (!text) return;
@@ -185,11 +191,12 @@ copyButton.addEventListener('click', async () => {
   } catch {
     copyButton.textContent = 'Select the line and copy it';
   }
-  setTimeout(() => { copyButton.textContent = 'Copy the report line'; }, 1600);
+  setTimeout(() => { copyButton.textContent = 'Copy the report line'; syncCopyState(); }, 1600);
 });
 
 // Start on the density example so the page is never empty.
 applyPreset('density');
+syncCopyState();
 
 // Test hook: a headless run can read what the page computed.
 window.__wiggleroom = {
