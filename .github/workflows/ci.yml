@@ -16,6 +16,10 @@ jobs:
           node-version: ${{ matrix.node }}
       - name: Unit tests
         run: node --test tests/*.test.js
+      - name: The bundle matches the modules
+        run: |
+          node tools/bundle.mjs
+          git diff --exit-code -- app.bundle.js
       - name: Every file the page loads exists
         run: |
           node -e "

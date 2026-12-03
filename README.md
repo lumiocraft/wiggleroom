@@ -52,13 +52,15 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
+The offline zip from the latest release opens straight from a file, with no server: the page loads `app.bundle.js`, a single classic script generated from the modules in `src/` by `node tools/bundle.mjs`. CI regenerates it and fails if it differs, so it cannot drift from the source.
+
 ## Tests
 
 ```bash
 npm test
 ```
 
-20 tests: precedence and right-associative powers, implicit multiplication, the constants, every function, readable errors for bad input, product and quotient propagation, a power, a trigonometric formula, systematic errors adding linearly while random ones add in quadrature, a single-quantity formula, the significant-figure rounding rule (including rounding that changes the exponent), scientific notation, tiny values near 1e-9, an LC resonance case, and the report line. CI runs them on Node 20, 22 and 24 and also checks that every file the page loads exists.
+20 tests: precedence and right-associative powers, implicit multiplication, the constants, every function, readable errors for bad input, product and quotient propagation, a power, a trigonometric formula, systematic errors adding linearly while random ones add in quadrature, a single-quantity formula, the significant-figure rounding rule (including rounding that changes the exponent), scientific notation, tiny values near 1e-9, an LC resonance case, and the report line. CI runs them on Node 20, 22 and 24, checks that the bundle matches the modules, and checks that every file the page loads exists.
 
 ## Colours
 
