@@ -21,7 +21,7 @@ jobs:
           node -e "
           const fs=require('fs');
           const html=fs.readFileSync('index.html','utf8');
-          const refs=[...html.matchAll(/(?:href|src)=\"([^\"#]+)\"/g)].map(m=>m[1]).filter(u=>!u.startsWith('data:')&&!u.startsWith('http'));
+          const refs=[...html.matchAll(/(?:href|src)=\"([^\"#]+)\"/g)].map(m=>m[1].split('?')[0].split('#')[0]).filter(u=>!u.startsWith('data:')&&!u.startsWith('http'));
           const missing=refs.filter(f=>!fs.existsSync(f));
           if(missing.length){console.error('missing:',missing);process.exit(1)}
           console.log('all',refs.length,'local references exist');
