@@ -14,6 +14,14 @@ The screenshots are real captures of this build in headless Chrome, taken with a
 
 ![Wiggleroom on a phone](docs/mobile.png)
 
+## Start here
+
+1. Open https://lumiocraft.github.io/wiggleroom/ in any browser. Nothing to install, no account, no network calls.
+2. Type the formula from your data table, for example `m / V`.
+3. Give each quantity its value and its random and systematic errors. The result line is written the way a lab report wants it, and the contribution bars show which measurement drives the error.
+
+One button copies the result line. Nothing leaves the page.
+
 ## What it does
 
 - **Any formula the parser understands:** `+ - * / ^`, brackets, unary minus, `sin cos tan asin acos atan sinh cosh tanh exp ln log log10 sqrt abs`, the constants `pi` and `e`, and implicit multiplication (`2 pi`, `2 (x + 1)`, `2 m`). Implicit multiplication has the same precedence as `*` and `/`, so `1/2x` is read as `(1/2)*x`.
