@@ -2,7 +2,7 @@
 
 Uncertainty propagation for lab reports, in one page. Type the formula from your data table, give each quantity its random and systematic error, and get the result rounded the way a lab report expects it, plus a breakdown of which quantity is driving the error. No install, no account, no network calls.
 
-**Play:** https://lumiocraft.github.io/wiggleroom/
+**Open:** https://lumiocraft.github.io/wiggleroom/
 
 ![Wiggleroom with the density example](docs/result.png)
 
