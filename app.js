@@ -87,6 +87,7 @@ function paintError(message) {
   big.classList.add('muted');
   termsTitle.hidden = true;
   sentence.textContent = message ? 'Nothing to show yet.' : '';
+  hasReportLine = false;
   syncCopyState();
   split.textContent = '';
   termList.textContent = '';
@@ -114,6 +115,7 @@ function render() {
   const shown = formatMeasurement(result.value, result.total);
   big.textContent = `${shown.text}${unit ? ` ${unit}` : ''}`;
   sentence.textContent = reportLine(result, unit);
+  hasReportLine = true;
   syncCopyState();
 
   const parts = [`Random part ±${result.stat.toPrecision(2)}`];
@@ -178,8 +180,9 @@ unitInput.addEventListener('input', render);
 for (const button of document.querySelectorAll('[data-preset]')) {
   button.addEventListener('click', () => applyPreset(button.dataset.preset));
 }
+let hasReportLine = false;
 function syncCopyState() {
-  copyButton.disabled = !sentence.textContent.trim();
+  copyButton.disabled = !hasReportLine;
 }
 
 copyButton.addEventListener('click', async () => {
